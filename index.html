@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Academy – Learn in Real Time</title>
+
+  <!-- ===========  ALL STYLES  =========== -->
+  <style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:system-ui,Arial,Helvetica,sans-serif;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    height:100vh;
+    background:#f3f4f6;
+  }
+  /* ----- sidebar ----- */
+  aside{
+    background:#111827;
+    color:#f3f4f6;
+    padding:1.2rem 1rem;
+    overflow-y:auto;
+  }
+  aside h1{
+    font-size:1.6rem;
+    letter-spacing:.5px;
+    margin-bottom:1.2rem;
+    text-align:center;
+  }
+  nav button{
+    width:100%; text-align:left;
+    padding:.55rem 1rem; margin:.15rem 0;
+    background:none; border:none; color:#d1d5db;
+    border-radius:.35rem; cursor:pointer;
+    transition:background .25s,color .25s;
+  }
+  nav button:hover,
+  nav button.active{background:#2563eb;color:#fff}
+
+  /* ----- main content ----- */
+  main{padding:2rem; overflow-y:auto}
+  main h2{font-size:1.75rem;margin-bottom:.6rem}
+  main p{font-size:1rem;line-height:1.6;margin-bottom:1.1rem}
+
+  /* ----- 3‑D card ----- */
+  .card{perspective:1000px;margin:1.5rem 0}
+  .cardInner{
+    position:relative;width:100%;
+    transform-style:preserve-3d;
+    transition:transform .8s;
+  }
+  .card:hover .cardInner{transform:rotateY(180deg)}
+  .face{
+    background:#fff;border:1px solid #e5e7eb;border-radius:.85rem;
+    box-shadow:0 4px 12px #00000014;
+    padding:1.25rem 1.4rem; backface-visibility:hidden;
+    min-height:220px; display:flex;flex-direction:column;justify-content:center;
+  }
+  .face.back{transform:rotateY(180deg)}
+  .face code{
+    background:#e2e8f0;padding:.15rem .3rem;border-radius:.3rem;
+    font-family:"JetBrains Mono",Consolas,monospace;font-size:.92rem;
+  }
+  .runBtn{
+    align-self:flex-start;margin-top:1rem;
+    padding:.5rem .9rem;background:#10b981;color:#fff;
+    border:none;border-radius:.35rem;cursor:pointer;transition:background .25s;
+  }
+  .runBtn:hover{background:#059669}
+
+  /* ----- runner modal ----- */
+  #runnerModal{position:fixed;inset:0;background:#0008;
+    display:flex;align-items:center;justify-content:center;z-index:999}
+  #runnerModal.hidden{display:none}
+  .runnerBox{
+    width:90%;max-width:900px;height:80vh;
+    background:#1f2937;border-radius:.65rem;display:flex;flex-direction:column;
+  }
+  .runnerBox header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:.7rem 1rem;background:#111827;color:#f9fafb;font-size:1rem;
+  }
+  #closeRunner{background:none;border:none;color:#f87171;
+               font-size:1.2rem;cursor:pointer}
+  #runnerFrame{flex:1;width:100%;border:none;background:#fff}
+  </style>
+</head>
+
+<body>
+  <!-- ===== sidebar ===== -->
+  <aside id="sidebar">
+    <h1>JS Academy</h1>
+    <nav id="topicList"></nav>
+  </aside>
+
+  <!-- ===== main content ===== -->
+  <main id="content">
+    <section id="welcome">
+      <h2>👋 Welcome!</h2>
+      <p>Select a topic on the left to start learning JavaScript with live examples, 3‑D keycards and smooth hover effects.</p>
+    </section>
+  </main>
+
+  <!-- ===== runner modal ===== -->
+  <div id="runnerModal" class="hidden">
+    <div class="runnerBox">
+      <header>
+        <span id="runnerTitle"></span>
+        <button id="closeRunner">✖</button>
+      </header>
+      <iframe id="runnerFrame"></iframe>
+    </div>
+  </div>
+
+  <!-- ===========  ALL SCRIPTS  =========== -->
+ 
+</body>
+</html>
